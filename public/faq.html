@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - TimeKeeper</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mobile.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header__container">
+            <a href="index.html" class="logo">
+                <span class="logo__icon">⏱️</span> TimeKeeper
+            </a>
+
+            <!-- Десктопная навигация (видна только на больших экранах) -->
+            <nav class="nav nav--desktop">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="index.html" class="nav__link">Главная</a></li>
+                    <li class="nav__item"><a href="contact.html" class="nav__link">Контакты</a></li>
+                    <li class="nav__item"><a href="faq.html" class="nav__link nav__link--active">FAQ</a></li>
+                </ul>
+            </nav>
+
+            <!-- Десктопные кнопки (видимы только на больших экранах) -->
+            <div class="header-buttons header-buttons--desktop">
+                <a href="#" class="btn btn--outline-light">Вход</a>
+                <a href="# class="btn btn--success">Регистрация</a>
+            </div>
+
+            <!-- Бургер-кнопка (видна только на мобильных) -->
+            <button class="burger" id="burgerBtn" aria-label="Меню">
+                <span class="burger__line"></span>
+                <span class="burger__line"></span>
+                <span class="burger__line"></span>
+            </button>
+        </div>
+
+        <!-- Мобильное меню (выезжающее) -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu__inner">
+                <nav class="mobile-nav">
+                    <ul class="mobile-nav__list">
+                        <li class="mobile-nav__item"><a href="index.html" class="mobile-nav__link">Главная</a></li>
+                        <li class="mobile-nav__item"><a href="contact.html" class="mobile-nav__link">Контакты</a></li>
+                        <li class="mobile-nav__item"><a href="faq.html" class="mobile-nav__link--active">FAQ</a></li>
+                    </ul>
+                </nav>
+                <div class="mobile-buttons">
+                    <a href="#" class="btn btn--outline-light mobile-btn">Вход</a>
+                    <a href="#" class="btn btn--success mobile-btn">Регистрация</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="section section--faq">
+            <div class="container">
+                <div class="faq">
+                    <div class="faq__header">
+                        <h1 class="faq__title">Часто задаваемые вопросы</h1>
+                    </div>
+                    <div class="faq__list">
+                        <!-- Вопрос 1 -->
+                        <div class="faq-item">
+                            <input type="checkbox" id="faq1" class="faq-item__checkbox">
+                            <label for="faq1" class="faq-item__question">
+                                <span class="faq-item__question-text">Как начать работу с TimeKeeper?</span>
+                                <span class="faq-item__icon material-icons">expand_more</span>
+                            </label>
+                            <div class="faq-item__answer">
+                                <p>Зарегистрируйтесь на нашем сайте, добавьте сотрудников — и можно приступать к учёту
+                                    времени. Первые 5 сотрудников бесплатно.</p>
+                            </div>
+                        </div>
+                        <!-- Вопрос 2 -->
+                        <div class="faq-item">
+                            <input type="checkbox" id="faq2" class="faq-item__checkbox">
+                            <label for="faq2" class="faq-item__question">
+                                <span class="faq-item__question-text">Как сотрудники отмечают начало и конец дня?</span>
+                                <span class="faq-item__icon material-icons">expand_more</span>
+                            </label>
+                            <div class="faq-item__answer">
+                                <p>После входа в личный кабинет сотрудник нажимает кнопку «Начать работу». В конце дня —
+                                    «Завершить». Все отметки фиксируются автоматически.</p>
+                            </div>
+                        </div>
+                        <!-- Вопрос 3 -->
+                        <div class="faq-item">
+                            <input type="checkbox" id="faq3" class="faq-item__checkbox">
+                            <label for="faq3" class="faq-item__question">
+                                <span class="faq-item__question-text">Можно ли исправить отметку, если сотрудник забыл
+                                    её сделать?</span>
+                                <span class="faq-item__icon material-icons">expand_more</span>
+                            </label>
+                            <div class="faq-item__answer">
+                                <p>Да, руководитель может отредактировать время прихода/ухода в разделе «Посещаемость».
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Вопрос 4 -->
+                        <div class="faq-item">
+                            <input type="checkbox" id="faq4" class="faq-item__checkbox">
+                            <label for="faq4" class="faq-item__question">
+                                <span class="faq-item__question-text">Как формируются отчёты?</span>
+                                <span class="faq-item__icon material-icons">expand_more</span>
+                            </label>
+                            <div class="faq-item__answer">
+                                <p>Отчёты доступны в разделе «Рабочее время». Вы можете выгрузить данные в Excel или PDF
+                                    за любой период.</p>
+                            </div>
+                        </div>
+                        <!-- Вопрос 5 -->
+                        <div class="faq-item">
+                            <input type="checkbox" id="faq5" class="faq-item__checkbox">
+                            <label for="faq5" class="faq-item__question">
+                                <span class="faq-item__question-text">Есть ли интеграция с 1С?</span>
+                                <span class="faq-item__icon material-icons">expand_more</span>
+                            </label>
+                            <div class="faq-item__answer">
+                                <p>Да, в тарифах «Бизнес» и «Корпоративный» предусмотрена интеграция с 1С: Зарплата и
+                                    Управление Персоналом.</p>
+                            </div>
+                        </div>
+                        <!-- Вопрос 6 -->
+                        <div class="faq-item">
+                            <input type="checkbox" id="faq6" class="faq-item__checkbox">
+                            <label for="faq6" class="faq-item__question">
+                                <span class="faq-item__question-text">Что делать, если у меня возникла техническая
+                                    проблема?</span>
+                                <span class="faq-item__icon material-icons">expand_more</span>
+                            </label>
+                            <div class="faq-item__answer">
+                                <p>Напишите в службу поддержки через форму на странице <a
+                                        href="contact.html">Контакты</a> или по email support@timekeeper.ru. Мы ответим
+                                    в течение часа.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__container">
+            <div class="footer__copyright">© 2024 TimeKeeper. Все права защищены.</div>
+            <div class="footer__links">
+                <a href="#" class="footer__link">Политика конфиденциальности</a>
+                <a href="#" class="footer__link">Пользовательское соглашение</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="menu.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,579 @@
+/* ---------- БУРГЕР-МЕНЮ (кнопка) ---------- */
+.burger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 24px;
+    position: relative;
+    z-index: 1001;
+    margin-left: auto;
+    /* прижимаем вправо */
+}
+
+.burger__line {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: white;
+    position: absolute;
+    left: 0;
+    transition: all 0.3s ease;
+}
+
+.burger__line:nth-child(1) {
+    top: 0;
+}
+
+.burger__line:nth-child(2) {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.burger__line:nth-child(3) {
+    bottom: 0;
+}
+
+.burger.open .burger__line:nth-child(1) {
+    transform: rotate(45deg);
+    top: 11px;
+}
+
+.burger.open .burger__line:nth-child(2) {
+    opacity: 0;
+}
+
+.burger.open .burger__line:nth-child(3) {
+    transform: rotate(-45deg);
+    bottom: 11px;
+}
+
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 80%;
+    max-width: 350px;
+    height: 100%;
+    background-color: #212529;
+    z-index: 1000;
+    /* обязательно выше, чем у .overlay */
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+}
+
+.mobile-menu.open {
+    transform: translateX(0);
+}
+
+.mobile-menu__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 80px 1.5rem 2rem;
+}
+
+.mobile-nav__list {
+    list-style: none;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.mobile-nav__item {
+    margin-bottom: 1.5rem;
+    font-size: 14px;
+}
+
+.mobile-nav__link {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.mobile-nav__link:hover,
+.mobile-nav__link--active {
+    color: #0d6efd;
+}
+
+.mobile-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 250px;
+}
+
+.mobile-btn {
+    display: block;
+    text-align: center;
+    width: 100%;
+}
+
+/* ---------- МЕДИА-ЗАПРОСЫ ДЛЯ МОБИЛЬНЫХ ---------- */
+@media (max-width: 768px) {
+
+    .nav--desktop,
+    .header-buttons--desktop {
+        display: none;
+    }
+
+    .burger {
+        display: block;
+    }
+
+    body.menu-open {
+        overflow: hidden;
+    }
+
+    .scroll-to-top {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 48px;
+        height: 48px;
+        background-color: rgba(13, 110, 253, 0.7);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        font-size: 24px;
+        font-weight: bold;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 999;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease;
+    }
+
+    .scroll-to-top.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Запрещаем любые изменения прозрачности и фона */
+    .scroll-to-top:hover,
+    .scroll-to-top:focus,
+    .scroll-to-top:active {
+        background-color: rgba(13, 110, 253, 0.7);
+        opacity: 1;
+    }
+}
+
+/* На больших экранах скрываем мобильные элементы */
+@media (min-width: 769px) {
+
+    .mobile-menu,
+    .overlay,
+    .burger {
+        display: none;
+    }
+}
+
+/* ===== АДАПТИВНАЯ ВЕРСТКА ДЛЯ ВСЕХ СТРАНИЦ ===== */
+
+/* Планшеты и небольшие ноутбуки (до 992px) */
+@media (max-width: 992px) {
+    .container {
+        padding: 0 20px;
+    }
+
+    .section__title {
+        font-size: 2.2rem;
+    }
+
+    /* Сетки: 3 → 2 */
+    .grid-3,
+    .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .hero__title {
+        font-size: 2.5rem;
+    }
+
+    .hero__buttons .btn {
+        padding: 0.3rem 1rem;
+        font-size: 1.15rem;
+    }
+
+    .hero__icon span {
+        font-size: 200px !important;
+    }
+
+    .steps {
+        gap: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .step {
+        width: calc(50% - 1rem);
+    }
+
+    .step:not(:last-child)::after {
+        display: none;
+    }
+
+    .contacts__grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .faq__title {
+        font-size: 2.2rem;
+    }
+
+    .error-404__code {
+        font-size: 4rem;
+    }
+
+    .error-404__title {
+        font-size: 1.5rem;
+    }
+
+}
+
+/* Мобильные телефоны (до 768px) */
+@media (max-width: 768px) {
+
+    /* Общее уменьшение шрифта */
+    body {
+        font-size: 14px;
+    }
+
+    .container {
+        padding: 0 16px;
+    }
+
+    /* ШАПКА (без изменений) */
+    .header__container {
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        position: relative;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    .nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 0 -16px;
+        padding: 0 16px 4px;
+        scrollbar-width: thin;
+    }
+
+    .nav__list {
+        gap: 1rem;
+        min-width: max-content;
+    }
+
+    .nav__link {
+        font-size: 0.9rem;
+        white-space: nowrap;
+    }
+
+    .header-buttons {
+        margin-left: auto;
+        gap: 0.5rem;
+    }
+
+    .btn {
+        padding: 0.4rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .btn--lg {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+    }
+
+
+    .hero {
+        padding-top: 0.5rem;
+        padding-bottom: 2rem;
+    }
+
+    .hero__grid {
+        flex-direction: column;
+    }
+
+    .hero__visual {
+        order: 1;
+        margin-bottom: 0.2rem;
+    }
+
+    .hero__content {
+        order: 2;
+        text-align: center;
+    }
+
+    .hero__title {
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+        margin-top: 0;
+    }
+
+    .hero__buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+    }
+
+    .hero__icon span {
+        font-size: 120px;
+    }
+
+    /* Остальные секции */
+    .section {
+        padding: 3rem 0;
+    }
+
+    .section__title {
+        font-size: 1.6rem;
+        margin-bottom: 2rem;
+    }
+
+    .grid-3,
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Проблемы */
+    .problem-card {
+        padding: 1.5rem;
+    }
+
+    .problem-card__icon span {
+        font-size: 48px !important;
+    }
+
+    .problem-card__title {
+        font-size: 1.3rem;
+    }
+
+    .problem-card__text {
+        font-size: 0.9rem;
+    }
+
+    /* Возможности */
+    .feature-card {
+        padding: 1.5rem;
+    }
+
+    .feature-card__icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.8rem;
+    }
+
+    .feature-card__title {
+        font-size: 1.3rem;
+    }
+
+    .feature-card__text {
+        font-size: 0.9rem;
+    }
+
+    .feature-list__item {
+        font-size: 0.9rem;
+    }
+
+    /* Шаги */
+    .steps {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .step {
+        width: 100%;
+    }
+
+    .step__number {
+        width: 70px;
+        height: 70px;
+        font-size: 2rem;
+    }
+
+    .step__title {
+        font-size: 1.2rem;
+    }
+
+    .step__text {
+        font-size: 0.9rem;
+    }
+
+    /* Тарифы */
+    .tariff-card {
+        padding: 1.5rem;
+    }
+
+    .tariff-card--popular {
+        transform: scale(1);
+    }
+
+    .tariff-card__price {
+        font-size: 1.8rem;
+    }
+
+    .popular-badge {
+        font-size: 0.7rem;
+        padding: 0.2rem 1rem;
+    }
+
+    .tariff-features__item {
+        font-size: 0.9rem;
+    }
+
+    /* Контакты */
+    .contacts__title {
+        font-size: 1.8rem;
+    }
+
+    .contacts__subtitle {
+        font-size: 0.9rem;
+    }
+
+    .contact-card,
+    .form-card {
+        padding: 1.2rem;
+    }
+
+    .contact-card__title,
+    .form-card__title {
+        font-size: 1.3rem;
+    }
+
+    .contact-item {
+        gap: 0.75rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .contact-item__icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .contact-item__icon .material-icons {
+        font-size: 1.4rem;
+    }
+
+    .contact-item__value {
+        font-size: 0.95rem;
+    }
+
+    .contact-item__note {
+        font-size: 0.75rem;
+    }
+
+    .contact-socials__link {
+        width: 40px;
+        height: 40px;
+    }
+
+    .form-field__input,
+    .form-field__select,
+    .form-field__textarea {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    /* FAQ */
+    .faq__title {
+        font-size: 1.8rem;
+    }
+
+    .faq-item__question {
+        padding: 0.9rem;
+        font-size: 0.95rem;
+    }
+
+    .faq-item__answer p {
+        font-size: 0.9rem;
+        padding-bottom: 0.9rem;
+    }
+
+    /* 404 */
+    .error-404__code {
+        font-size: 3rem;
+    }
+
+    .error-404__title {
+        font-size: 1.3rem;
+    }
+
+    .error-404__text {
+        font-size: 0.9rem;
+    }
+
+    /* Футер */
+    .footer__container {
+        flex-direction: column;
+        gap: 0.8rem;
+        text-align: center;
+    }
+
+    .footer__copyright,
+    .footer__link {
+        font-size: 0.75rem;
+    }
+
+    .lead-text {
+        font-size: 13px;
+    }
+
+    .steps-cta__text {
+        font-size: 13px;
+    }
+}
+
+/* Очень маленькие телефоны (до 480px) */
+@media (max-width: 480px) {
+
+    .container {
+        padding: 0 12px;
+    }
+
+    .hero__title {
+        font-size: 1.4rem;
+    }
+
+    .section__title {
+        font-size: 1.4rem;
+    }
+
+    .hero__icon span {
+        font-size: 120px !important;
+    }
+
+    .btn--lg {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    .tariff-card__price {
+        font-size: 1.6rem;
+    }
+
+    .lead-text {
+        font-size: 12px;
+    }
+
+    .steps-cta__text {
+        font-size: 12px;
+    }
+}
